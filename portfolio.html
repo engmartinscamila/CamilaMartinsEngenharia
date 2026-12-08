@@ -144,6 +144,13 @@ model-viewer { width: 100%; height: 100%; --poster-color: transparent; --progres
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 28px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 
+/* tour 3D e projeto ainda sem fotos */
+.ch-tour { position: relative; z-index: 1; padding-block: 40px 64px; }
+.tour-viewer { height: clamp(460px, 80vh, 760px); display: grid; place-items: center; margin: 24px 0 18px; }
+.tour-viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ch-hero.limpa { height: clamp(360px, 52vh, 520px); background: radial-gradient(ellipse at 70% 35%, #1C3354 0%, var(--navy) 55%, var(--night) 100%); }
+.index .semfoto { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); font-family: var(--script); font-size: 34px; color: var(--sand); background: radial-gradient(ellipse at 70% 35%, #1C3354 0%, var(--navy) 60%, var(--night) 100%); }
+@media (max-width: 560px) { .index .semfoto { width: 112px; flex-shrink: 0; font-size: 26px; } }
 /* lightbox */
 .lb { position: fixed; inset: 0; z-index: 40; background: rgba(1,9,20,0.96); display: flex; align-items: center; justify-content: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .lb[hidden] { display: none; }
@@ -259,12 +266,13 @@ const PROJECTS = [
     gallery: [['m-02-fachada-entardecer.jpg', 'Fachada ao entardecer'], ['01-fachada-dia.webp', 'Fachada frontal'], ['03-hall.webp', 'Hall com espelho e luz indireta'], ['m-05-cozinha-jantar.jpg', 'Cozinha integrada ao jantar'], ['m-04-cozinha-detalhe.jpg', 'Cozinha com armários verdes'], ['06-sala-estar.webp', 'Sala de estar'], ['m-08-suite-marcenaria.jpg', 'Suíte com marcenaria planejada'], ['m-10-quarto-infantil-estudos.jpg', 'Quarto infantil'], ['m-12-escritorio-bancada.jpg', 'Escritório'], ['m-16-banheiro-suite.jpg', 'Banheiro da suíte'], ['m-20-area-gourmet.jpg', 'Área gourmet com churrasqueira'], ['m-hs-gourmet-2.jpg', 'Área gourmet integrada'], ['m-hs-sala.jpg', 'Sala de estar com painel em madeira'], ['m-hs-varanda.jpg', 'Varanda da suíte à noite']]
   },
   {
-    id: 'residencia-essenza', dir: 'essenza', site: 'assets/projetos/residencia-essenza/', name: 'Residência Essenza', short: 'Essenza', cover: 'c-01.jpg', thumb: 'c-01.jpg',
-    kind: 'Residência multifamiliar', meta: ['140 m²', '2 unidades', 'Maquete 3D'], custom: 'essenza',
-    desc: 'Projeto residencial para duas unidades independentes, com soluções de iluminação, circulação e integração entre os ambientes internos.',
-    more: 'As plantas humanizadas mostram como cada unidade se organiza, com sala integrada, dormitórios e áreas de apoio pensadas para o dia a dia.',
-    ficha: [['Área', '140 m²'], ['Unidades', '2 independentes'], ['Visualização', 'Renders e plantas']],
-    gallery: [['m-01.jpg', 'Fachada noturna'], ['m-02.jpg', 'Sala de estar integrada'], ['m-03.jpg', 'Dormitório em tons neutros'], ['m-04.jpg', 'Planta humanizada da primeira unidade'], ['m-05.jpg', 'Planta humanizada da segunda unidade']]
+    id: 'casa-avila', dir: 'avila', name: 'Casa Ávila', short: 'Ávila',
+    kind: 'Sobrado', meta: ['Tijolinho aparente', 'Cobogó e arcos', 'Tour 3D'],
+    tour: 'assets/portfolio-interativo/avila/tour-3d.html',
+    desc: 'Sobrado com fachada em tijolinho aparente, painéis de cobogó, esquadrias em arco e varanda no pavimento superior.',
+    more: 'No tour 3D você gira a casa por fora, caminha pelos cômodos e pela escada, corta por pavimento para ver a distribuição e alterna entre dia e noite.',
+    ficha: [['Tipologia', 'Sobrado'], ['Destaques', 'Tijolinho, cobogó e arcos'], ['Visualização', 'Tour 3D interativo']],
+    gallery: []
   },
   {
     id: 'tiny-house-signature', dir: 'tiny', site: 'assets/projetos/tiny-house-signature/', name: 'Tiny House Signature', short: 'Tiny House', cover: 'c-01.jpg', thumb: 'c-03.jpg',
@@ -296,8 +304,8 @@ const PROJECTS = [
 
   $('#nav').innerHTML = PROJECTS.map(p => `<a href="#${p.id}">${esc(p.short)}</a>`).join('') + '<a href="#contato">Contato</a>';
   $('#index').innerHTML = PROJECTS.map((p, i) => {
-    const tags = [p.model || p.custom ? '3D' : '', p.videos ? 'Vídeo' : '', p.gallery.length + ' imagens'].filter(Boolean).join(' · ');
-    return `<a href="#${p.id}"><img src=${A(media(p, p.thumb))} alt="" loading="eager"><div><span class="n">${pad(i + 1)}</span><div class="t">${esc(p.name)}</div><div class="k">${tags}</div></div></a>`;
+    const tags = [p.model || p.custom ? '3D' : '', p.videos ? 'Vídeo' : '', p.tour ? 'Tour 3D' : '', p.gallery.length ? p.gallery.length + ' imagens' : ''].filter(Boolean).join(' · ');
+    return `<a href="#${p.id}">${p.thumb ? `<img src=${A(media(p, p.thumb))} alt="" loading="eager">` : `<span class="semfoto">${esc(p.short)}</span>`}<div><span class="n">${pad(i + 1)}</span><div class="t">${esc(p.name)}</div><div class="k">${tags}</div></div></a>`;
   }).join('');
 
   $('#chapters').innerHTML = PROJECTS.map((p, i) => {
@@ -353,7 +361,7 @@ const PROJECTS = [
           ${p.videos.map(v => `<div class="video rv"><video data-src=${A(v.src)} poster=${A(v.poster)} muted loop playsinline preload="none" aria-label="${esc(v.title)}"></video><div class="cap"><span>${esc(v.title)}</span><button class="btn" type="button" data-play>Assistir</button></div></div>`).join('')}
         </div>
       </div></div>` : '';
-    const gallery = `
+    const gallery = !p.gallery.length ? '' : `
       <div class="gal-head"><div class="wrap">
         <p class="eyebrow">Galeria · ${p.gallery.length} imagens</p>
         <div class="arrows"><button class="btn" type="button" data-dir="-1" aria-label="Imagem anterior">←</button><button class="btn" type="button" data-dir="1" aria-label="Próxima imagem">→</button></div>
@@ -363,8 +371,8 @@ const PROJECTS = [
       </div>`;
     return `
     <section class="chapter" id="${p.id}">
-      <div class="ch-hero">
-        <img src=${A(media(p, p.cover))} alt="${esc(p.gallery[0][1])}" loading="${i === 0 ? 'eager' : 'lazy'}">
+      <div class="ch-hero${p.cover ? '' : ' limpa'}">
+        ${p.cover ? `<img src=${A(media(p, p.cover))} alt="${esc(p.gallery[0][1])}" loading="${i === 0 ? 'eager' : 'lazy'}">` : ''}
         <div class="wrap">
           <p class="ch-num">PROJETO ${pad(i + 1)} / ${pad(total)} · ${esc(p.kind.toUpperCase())}</p>
           <h2>${esc(p.name)}</h2>
@@ -375,7 +383,13 @@ const PROJECTS = [
         <div class="rv"><p class="desc">${esc(p.desc)}</p><p class="more">${esc(p.more)}</p></div>
         <dl class="ficha rv">${p.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div></div>
-      ${model}${videos}${gallery}
+      ${model}${p.tour ? `
+      <div class="ch-tour"><div class="wrap">
+        <p class="eyebrow">Tour 3D interativo</p>
+        <h3 class="h2">Entre e caminhe pela casa.</h3>
+        <div class="viewer tour-viewer" data-tour=${A(p.tour)}><button class="btn" type="button">Abrir o tour 3D</button></div>
+        <p><a class="btn" href=${A(p.tour)} target="_blank" rel="noopener">Abrir em tela cheia</a></p>
+      </div></div>` : ''}${videos}${gallery}
       <div class="next wrap">${nxt ? `<a href="#${nxt.id}">Próximo projeto · ${esc(nxt.name)} →</a>` : '<a href="#contato">Vamos conversar →</a>'}</div>
     </section>`;
   }).join('');
@@ -422,6 +436,12 @@ const PROJECTS = [
     }), { threshold: 0.35 });
     document.querySelectorAll('video[data-src]').forEach(v => vio.observe(v));
   }
+
+  document.querySelectorAll('.tour-viewer').forEach(box => box.querySelector('button').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = box.dataset.tour; f.title = 'Tour 3D da Casa Ávila'; f.allow = 'fullscreen';
+    box.replaceChildren(f);
+  }));
 
   // per-chapter controls
   document.querySelectorAll('.ch-3d').forEach(box => {
