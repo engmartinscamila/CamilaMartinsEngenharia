@@ -240,6 +240,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 const media = (p, f) => /^https?:/.test(f) ? f : (f.endsWith('.webp') && p.site ? p.site + f : 'assets/portfolio-interativo/' + p.dir + '/' + f);
 const PROJECTS = [
   {
+    id: 'casa-avila', dir: 'avila', name: 'Casa Ávila', short: 'Ávila', cover: 'c-perspectiva.jpg', thumb: 'c-perspectiva.jpg',
+    kind: 'Sobrado', meta: ['Tijolinho aparente', 'Cobogó e arcos', 'Tour 3D'],
+    tour: 'assets/portfolio-interativo/avila/tour-3d.html',
+    desc: 'Sobrado com fachada em tijolinho aparente, painéis de cobogó, esquadrias em arco e varanda no pavimento superior.',
+    more: 'No tour 3D você gira a casa por fora, caminha pelos cômodos e pela escada, corta por pavimento para ver a distribuição e alterna entre dia e noite.',
+    ficha: [['Tipologia', 'Sobrado'], ['Destaques', 'Tijolinho, cobogó e arcos'], ['Visualização', 'Imagens e tour 3D']],
+    gallery: [['m-perspectiva.jpg', 'Casa vista da esquina ao anoitecer'], ['m-fachada.jpg', 'Fachada com portão e painel de cobogó'], ['m-arcos.jpg', 'Arcos em tijolinho e jardim iluminado'], ['m-varanda.jpg', 'Varanda do pavimento superior']]
+  },
+  {
     id: 'casa-urben', dir: 'urben', site: 'assets/projetos/casa-urban/', name: 'Casa Urben', short: 'Urben', cover: 'fachada.jpg', thumb: 'fachada.jpg',
     kind: 'Residência contemporânea', meta: ['220 m²', '4 suítes', 'Piscina'],
     desc: 'Residência com quatro suítes, cozinha gourmet, piscina e integração entre casa, deck e área externa.',
@@ -264,15 +273,6 @@ const PROJECTS = [
       { src: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/video/vitalle-suite-e-banheiro.mp4?v=20260828-2', poster: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/poster/vitalle-suite-e-banheiro.webp?v=20260828-2', title: 'Suíte e banheiro' }
     ],
     gallery: [['m-02-fachada-entardecer.jpg', 'Fachada ao entardecer'], ['01-fachada-dia.webp', 'Fachada frontal'], ['03-hall.webp', 'Hall com espelho e luz indireta'], ['m-05-cozinha-jantar.jpg', 'Cozinha integrada ao jantar'], ['m-04-cozinha-detalhe.jpg', 'Cozinha com armários verdes'], ['06-sala-estar.webp', 'Sala de estar'], ['m-08-suite-marcenaria.jpg', 'Suíte com marcenaria planejada'], ['m-10-quarto-infantil-estudos.jpg', 'Quarto infantil'], ['m-12-escritorio-bancada.jpg', 'Escritório'], ['m-16-banheiro-suite.jpg', 'Banheiro da suíte'], ['m-20-area-gourmet.jpg', 'Área gourmet com churrasqueira'], ['m-hs-gourmet-2.jpg', 'Área gourmet integrada'], ['m-hs-sala.jpg', 'Sala de estar com painel em madeira'], ['m-hs-varanda.jpg', 'Varanda da suíte à noite']]
-  },
-  {
-    id: 'casa-avila', dir: 'avila', name: 'Casa Ávila', short: 'Ávila',
-    kind: 'Sobrado', meta: ['Tijolinho aparente', 'Cobogó e arcos', 'Tour 3D'],
-    tour: 'assets/portfolio-interativo/avila/tour-3d.html',
-    desc: 'Sobrado com fachada em tijolinho aparente, painéis de cobogó, esquadrias em arco e varanda no pavimento superior.',
-    more: 'No tour 3D você gira a casa por fora, caminha pelos cômodos e pela escada, corta por pavimento para ver a distribuição e alterna entre dia e noite.',
-    ficha: [['Tipologia', 'Sobrado'], ['Destaques', 'Tijolinho, cobogó e arcos'], ['Visualização', 'Tour 3D interativo']],
-    gallery: []
   },
   {
     id: 'tiny-house-signature', dir: 'tiny', site: 'assets/projetos/tiny-house-signature/', name: 'Tiny House Signature', short: 'Tiny House', cover: 'c-01.jpg', thumb: 'c-03.jpg',
