@@ -266,8 +266,7 @@ const PROJECTS = [
     desc: 'Três sobrados contemporâneos com acessos independentes, setores integrados e interiores definidos para equilibrar privacidade, conforto e convivência.',
     more: 'Cada unidade tem sala e cozinha integradas, suíte com varanda, quarto infantil, escritório e área gourmet com churrasqueira junto à garagem. Os interiores foram detalhados ambiente por ambiente, da marcenaria aos revestimentos.',
     ficha: [['Unidades', '3 sobrados'], ['Escopo', 'Arquitetura e interiores'], ['Visualização', 'Renders, 3D e vídeos']],
-    model: { glb: 'assets/projetos/empreendimento-vitalle/modelo-3d-v6-aprovado.glb?v=20261030-2', mode: 'cut', theta: 25, cuts: [['Térreo', 1.7], ['1º pavimento', 4.8], ['2º pavimento', 7.9]], steps: [],
-      plans: [{ img: 'planta-terreo.jpg', w: 4.7, d: 11.9, x: 0, y: 0.24, z: 0.45, level: 0.21 }, { img: 'planta-1pav.jpg', w: 4.7, d: 10.8, x: 0, y: 3.35, z: -2.17, level: 3.32 }, { img: 'planta-2pav.jpg', w: 4.7, d: 11.6, x: 0, y: 6.48, z: -1.77, level: 6.45 }] },
+    tour: 'assets/portfolio-interativo/vitalle/tour-3d.html',
     videos: [
       { src: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/video/vitalle-interiores-01.mp4?v=20260828-2', poster: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/poster/vitalle-interiores-01.webp?v=20260828-2', title: 'Interiores integrados' },
       { src: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/video/vitalle-suite-e-banheiro.mp4?v=20260828-2', poster: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/poster/vitalle-suite-e-banheiro.webp?v=20260828-2', title: 'Suíte e banheiro' }
@@ -386,7 +385,7 @@ const PROJECTS = [
       ${model}${p.tour ? `
       <div class="ch-tour"><div class="wrap">
         <p class="eyebrow">Tour 3D interativo</p>
-        <h3 class="h2">Entre e caminhe pela casa.</h3>
+        <h3 class="h2">Entre e caminhe por dentro.</h3>
         <div class="viewer tour-viewer" data-tour=${A(p.tour)}><button class="btn" type="button">Abrir o tour 3D</button></div>
         <p><a class="btn" href=${A(p.tour)} target="_blank" rel="noopener">Abrir em tela cheia</a></p>
       </div></div>` : ''}${videos}${gallery}
@@ -439,7 +438,7 @@ const PROJECTS = [
 
   document.querySelectorAll('.tour-viewer').forEach(box => box.querySelector('button').addEventListener('click', () => {
     const f = document.createElement('iframe');
-    f.src = box.dataset.tour; f.title = 'Tour 3D da Casa Ávila'; f.allow = 'fullscreen';
+    f.src = box.dataset.tour; f.title = 'Tour 3D'; f.allow = 'fullscreen';
     box.replaceChildren(f);
   }));
 
