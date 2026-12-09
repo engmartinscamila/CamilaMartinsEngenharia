@@ -181,6 +181,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .ess-progress i { display: block; height: 100%; width: 0; background: var(--gold); }
 .ess-step { position: absolute; left: 16px; top: 14px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-l); background: rgba(1,9,20,0.55); border: 1px solid var(--line); padding: 6px 12px; }
 .ess-note { margin-top: 18px; font-size: 13px; color: var(--muted); max-width: 46ch; }
+.tour-pane { position: absolute; inset: 0; z-index: 5; background: #05080f; }
+.tour-pane[hidden] { display: none; }
+.tour-pane iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tour-pane .tour-back { position: absolute; right: 12px; bottom: 12px; z-index: 2; background: rgba(5,8,15,.82); }
 .btn.tour { border-color: var(--gold); color: var(--gold-l); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -242,6 +246,7 @@ const PROJECTS = [
   {
     id: 'casa-avila', dir: 'avila', name: 'Casa Ávila', short: 'Ávila', cover: 'c-perspectiva.jpg', thumb: 'c-perspectiva.jpg',
     kind: 'Sobrado', meta: ['Tijolinho aparente', 'Cobogó e arcos', 'Tour 3D'],
+    model: { glb: 'assets/portfolio-interativo/avila/maquete.glb?v=20261209-2', mode: 'cut', cuts: [['Térreo', 1.7], ['Pavimento superior', 4.9]], theta: 140, steps: [], plans: [] },
     tour: 'assets/portfolio-interativo/avila/tour-3d.html',
     desc: 'Sobrado com fachada em tijolinho aparente, painéis de cobogó, esquadrias em arco e varanda no pavimento superior.',
     more: 'No tour 3D você gira a casa por fora, caminha pelos cômodos e pela escada, corta por pavimento para ver a distribuição e alterna entre dia e noite.',
@@ -266,6 +271,7 @@ const PROJECTS = [
     desc: 'Três sobrados contemporâneos com acessos independentes, setores integrados e interiores definidos para equilibrar privacidade, conforto e convivência.',
     more: 'Cada unidade tem sala e cozinha integradas, suíte com varanda, quarto infantil, escritório e área gourmet com churrasqueira junto à garagem. Os interiores foram detalhados ambiente por ambiente, da marcenaria aos revestimentos.',
     ficha: [['Unidades', '3 sobrados'], ['Escopo', 'Arquitetura e interiores'], ['Visualização', 'Renders, 3D e vídeos']],
+    model: { glb: 'assets/portfolio-interativo/vitalle/maquete.glb?v=20261209-3', mode: 'cut', cuts: [['Térreo', 1.5], ['1º pavimento', 4.3], ['2º pavimento', 7.05]], theta: 150, steps: [], plans: [] },
     tour: 'assets/portfolio-interativo/vitalle/tour-3d.html',
     videos: [
       { src: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/video/vitalle-interiores-01.mp4?v=20260828-2', poster: 'https://cme-public-media.eng-martins-camila.workers.dev/media/portfolio/empreendimento-vitalle/poster/vitalle-interiores-01.webp?v=20260828-2', title: 'Interiores integrados' },
@@ -290,6 +296,9 @@ const PROJECTS = [
     desc: 'Reforma de uma cozinha de 8 m² com novo layout, armazenamento planejado e integração entre materiais, marcenaria e equipamentos.',
     more: 'Do estudo de layout à planta executiva: cada armário, eletrodoméstico e ponto de bancada foi posicionado para aproveitar o espaço e facilitar a rotina.',
     ficha: [['Área', '8 m²'], ['Escopo', 'Reforma de interiores'], ['Entregas', 'Layout, executivo e 3D']],
+    model: { glb: 'assets/portfolio-interativo/kitchen/maquete.glb?v=20261208-1', mode: 'roof', roof: '^roof', roofMin: 2.55, theta: -32,
+      open: 'Abrir telhado', plan: 'Planta baixa', steps: [],
+      plans: [{ img: 'm-04.jpg', w: 4.22, d: 2.89, x: -0.085, y: 0.03, z: -0.076, rot: 0, level: 0 }] },
     gallery: [['m-01.jpg', 'Cozinha reformada com bancada e janela'], ['m-02.jpg', 'Marcenaria clara'], ['03.webp', 'Planta executiva da reforma'], ['m-04.jpg', 'Estudo de layout e materiais']]
   }
 ];
@@ -322,6 +331,7 @@ const PROJECTS = [
             ${p.model.mode === 'cut'
               ? p.model.cuts.map(([label], k) => `<button class="btn" type="button" data-act="cut${k}" aria-pressed="false">${esc(label)}</button>`).join('')
               : `<button class="btn" type="button" data-act="abrir" aria-pressed="false">${esc(p.model.open)}</button><button class="btn" type="button" data-act="planta" aria-pressed="false">${esc(p.model.plan)}</button>`}
+            ${p.tour ? `<button class="btn tour" type="button" data-tourin>Entrar no tour 3D</button>` : ""}
           </div>
           <label class="toggle"><input type="checkbox" data-spin checked> Girar automaticamente</label>
         </div>
@@ -330,6 +340,7 @@ const PROJECTS = [
           <span class="ess-step" hidden></span>
           <span class="badge">${esc(p.name)} · 3D</span><span class="hint">Carregando maquete…</span>
           <div class="ess-progress"><i></i></div>
+          ${p.tour ? `<div class="tour-pane" data-tour=${A(p.tour)} hidden><button class="btn tour-back" type="button">← Voltar à maquete</button></div>` : ""}
         </div>
       </div></div>` : p.custom === 'essenza' ? `
       <div class="ch-3d"><div class="wrap">
@@ -382,7 +393,7 @@ const PROJECTS = [
         <div class="rv"><p class="desc">${esc(p.desc)}</p><p class="more">${esc(p.more)}</p></div>
         <dl class="ficha rv">${p.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div></div>
-      ${model}${p.tour ? `
+      ${model}${p.tour && !p.model ? `
       <div class="ch-tour"><div class="wrap">
         <p class="eyebrow">Tour 3D interativo</p>
         <h3 class="h2">Entre e caminhe por dentro.</h3>
@@ -441,6 +452,17 @@ const PROJECTS = [
     f.src = box.dataset.tour; f.title = 'Tour 3D'; f.allow = 'fullscreen';
     box.replaceChildren(f);
   }));
+
+  // tour dentro da própria maquete: carrega só quando o visitante pede
+  document.querySelectorAll(".ch-3d").forEach(box => {
+    const go = box.querySelector("[data-tourin]"), pane = box.querySelector(".tour-pane");
+    if (!go || !pane) return;
+    go.addEventListener("click", () => {
+      if (!pane.querySelector("iframe")) { const f = document.createElement("iframe"); f.src = pane.dataset.tour; f.title = "Tour 3D"; f.allow = "fullscreen"; pane.prepend(f); }
+      pane.hidden = false;
+    });
+    pane.querySelector(".tour-back").addEventListener("click", () => { pane.hidden = true; });
+  });
 
   // per-chapter controls
   document.querySelectorAll('.ch-3d').forEach(box => {
