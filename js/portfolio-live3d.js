@@ -6,7 +6,7 @@
       id: 'tiny',
       title: 'Tiny House Signature',
       cardHref: 'tiny-house-signature',
-      src: 'assets/projetos/tiny-house-signature/3d-aprovado/modelo-3d-fechado.glb?v=20261030-2',
+      src: 'assets/portfolio-interativo/tiny/maquete.glb?v=20261208-2',
       orbit: '30deg 75deg auto'
     },
     {
